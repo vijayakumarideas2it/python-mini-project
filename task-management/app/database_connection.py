@@ -6,7 +6,7 @@ DATABASE_URL = "mysql+pymysql://root:mysqlroot@localhost:3306/py_task_management
 engine = create_engine(DATABASE_URL, echo=True)
 
 SessionLocal = sessionmaker(
+    bind=engine,
     autoflush=False,
     autocommit=False,
-    engine= engine
 )

@@ -1,4 +1,4 @@
-from database_connection import SessionLocal
+from app.database_connection import SessionLocal
 
 def get_db():
     db = SessionLocal()
