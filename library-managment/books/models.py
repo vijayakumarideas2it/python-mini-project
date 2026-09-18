@@ -24,6 +24,8 @@ class Book(models.Model):
 
     category = models.ForeignKey(Category, on_delete=models.CASCADE)
 
+    available_copies = models.PositiveIntegerField(default=0)
+
     def __str__(self):
         return self.title
 

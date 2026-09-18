@@ -166,7 +166,7 @@ You should be able to:
 
 ### Framework
 
-FastAPI
+Django
 
 ### Difficulty
 
