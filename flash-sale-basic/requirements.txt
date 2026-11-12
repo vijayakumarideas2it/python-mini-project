@@ -1,0 +1,7 @@
+django
+djangorestframework
+mysqlclient
+redis
+
+# for api concurrent request call
+requests
