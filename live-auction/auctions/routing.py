@@ -1,13 +1,18 @@
 from django.urls import path
 
-from .consumers import EchoConsumer
+from .consumers import AuctionRoomConsumer
 
 
 websocket_urlpatterns = [
 
     path(
-        'ws/test/',
-        EchoConsumer.as_asgi()
+        'ws/auctions/<int:auction_id>/',
+        AuctionRoomConsumer.as_asgi()
     ),
+
+    # path(
+    #     'ws/test/',
+    #     EchoConsumer.as_asgi()
+    # ),
 
 ]

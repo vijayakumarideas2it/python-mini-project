@@ -4,6 +4,7 @@ from .views import (
     AuctionCreateView,
     AuctionListView,
     AuctionDetailView,
+    AuctionCompleteView
 )
 
 urlpatterns = [
@@ -25,4 +26,9 @@ urlpatterns = [
         AuctionDetailView.as_view(),
         name='auction-detail'
     ),
+    path(
+        '<int:pk>/complete/',
+        AuctionCompleteView.as_view(),
+        name='auction-complete'
+    )
 ]

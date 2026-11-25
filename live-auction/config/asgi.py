@@ -18,6 +18,7 @@ django_asgi_app = get_asgi_application()
 
 from channels.routing import ProtocolTypeRouter, URLRouter
 from channels.auth import AuthMiddlewareStack
+from config.middleware import JwtAuthMiddleware
 
 from auctions.routing import websocket_urlpatterns
 
@@ -28,7 +29,9 @@ application = ProtocolTypeRouter({
 
     # WebSocket requests
     'websocket': AuthMiddlewareStack(
-        URLRouter(websocket_urlpatterns)
+        JwtAuthMiddleware(
+            URLRouter(websocket_urlpatterns)
+        )
     ),
 
 })

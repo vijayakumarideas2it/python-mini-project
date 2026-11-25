@@ -47,5 +47,13 @@ class Auction(models.Model):
 
     updated_at = models.DateTimeField(auto_now=True)
 
+    winner = models.ForeignKey(
+        'accounts.User',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='won_auctions'
+    )
+
     def __str__(self):
         return self.title
